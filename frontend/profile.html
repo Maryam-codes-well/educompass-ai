@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Your Profile — EduCompass AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mini-topbar">
+  <div class="wrap">
+    <a href="index.html" class="logo" style="font-size:18px;">
+      <svg class="logo-mark" viewBox="0 0 30 30" fill="none" width="26" height="26">
+        <circle cx="15" cy="15" r="13" stroke="#cf9f4a" stroke-width="1.3"/>
+        <path d="M15 6 L18 14 L15 24 L12 14 Z" fill="#e0bf72"/>
+        <circle cx="15" cy="15" r="2" fill="#06091a"/>
+      </svg>
+      EduCompass <span style="color:#cf9f4a">AI</span>
+    </a>
+    <a href="index.html" class="exit-link">Save &amp; exit</a>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="wrap">
+    <div class="progress-steps">
+      <div class="p-node active"></div>
+      <div class="p-line"></div>
+      <div class="p-node"></div>
+      <div class="p-line"></div>
+      <div class="p-node"></div>
+      <div class="p-line"></div>
+      <div class="p-node"></div>
+    </div>
+    <div class="progress-labels">
+      <span class="current">Profile</span>
+      <span>Analysis</span>
+      <span>Dashboard</span>
+      <span>Success</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="profile-head">
+    <p class="eyebrow">Step 1 of 4</p>
+    <h1>Let's get to know you.</h1>
+    <p>The more accurate this is, the sharper your recommendations. Nothing here is shared without your permission.</p>
+  </div>
+
+  <form id="profileForm" novalidate>
+
+    <!-- ============================================================
+         PERSONAL INFORMATION
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">1</span><h3>Personal information</h3></div>
+      <div class="field-grid">
+        <div class="field">
+          <input type="text" id="fullName" placeholder=" " data-required>
+          <label for="fullName">Full name</label>
+          <div class="error-text">Please enter your name.</div>
+        </div>
+        <div class="field">
+          <input type="number" id="age" placeholder=" " min="10" max="30" data-required>
+          <label for="age">Age</label>
+          <div class="error-text">Please enter your age.</div>
+        </div>
+        <div class="field full">
+          <select id="country" data-required>
+            <option value=""></option>
+            <option>Pakistan</option>
+            <option>United Arab Emirates</option>
+            <option>United Kingdom</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>Other</option>
+          </select>
+          <label for="country">Current country</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select a country.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         ACADEMIC INFORMATION
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">2</span><h3>Academic information</h3></div>
+      <div class="field-grid">
+        <div class="field">
+          <select id="eduLevel" data-required>
+            <option value=""></option>
+            <option>Matric</option>
+            <option>Intermediate</option>
+            <option>Bachelor's</option>
+            <option>Master's</option>
+          </select>
+          <label for="eduLevel">Education level</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select your education level.</div>
+        </div>
+        <div class="field">
+          <input type="text" id="cgpa" placeholder=" " data-required>
+          <label for="cgpa">CGPA / Percentage</label>
+          <div class="error-text">Please enter your CGPA or percentage.</div>
+        </div>
+        <div class="field">
+          <select id="budget" data-required>
+            <option value=""></option>
+            <option>Under $5,000 / year</option>
+            <option>$5,000 – $15,000 / year</option>
+            <option>$15,000 – $30,000 / year</option>
+            <option>$30,000+ / year</option>
+          </select>
+          <label for="budget">Budget</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select a budget range.</div>
+        </div>
+        <div class="field">
+          <select id="prefCountry" data-required>
+            <option value=""></option>
+            <option>Pakistan</option>
+            <option>United Kingdom</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>Germany</option>
+            <option>No preference</option>
+          </select>
+          <label for="prefCountry">Preferred study country</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select a preferred country.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         INTERESTS
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">3</span><h3>Interests</h3></div>
+      <div class="chip-group">
+        <button type="button" class="chip">Technology</button>
+        <button type="button" class="chip">Business</button>
+        <button type="button" class="chip">Design</button>
+        <button type="button" class="chip">Science</button>
+        <button type="button" class="chip">Healthcare</button>
+        <button type="button" class="chip">Arts &amp; Media</button>
+        <button type="button" class="chip">Education</button>
+        <button type="button" class="chip">Social Impact</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SKILLS
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">4</span><h3>Skills</h3></div>
+      <div class="chip-group">
+        <button type="button" class="chip">Python</button>
+        <button type="button" class="chip">Communication</button>
+        <button type="button" class="chip">Excel</button>
+        <button type="button" class="chip">Writing</button>
+        <button type="button" class="chip">Design tools</button>
+        <button type="button" class="chip">Public speaking</button>
+        <button type="button" class="chip">Math</button>
+        <button type="button" class="chip">Leadership</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CAREER GOALS
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">5</span><h3>Career goals</h3></div>
+      <div class="field-grid">
+        <div class="field full">
+          <input type="text" id="careerGoal" placeholder=" " data-required>
+          <label for="careerGoal">What do you want to become?</label>
+          <div class="error-text">Tell us your career goal.</div>
+        </div>
+        <div class="field full">
+          <textarea id="goalNotes" placeholder=" "></textarea>
+          <label for="goalNotes">Anything else we should know? (optional)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <span class="hint">Takes about 3 minutes</span>
+      <button type="submit" class="btn btn-primary" id="profileSubmit">Continue to AI Analysis →</button>
+    </div>
+
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

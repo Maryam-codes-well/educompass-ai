@@ -1,0 +1,53 @@
+{# ============================================================
+   SHARED SIDEBAR PARTIAL
+   Included by dashboard.html and settings.html so the nav markup
+   (and the single Logout link) only exists in one place.
+   Pass `active` = 'dashboard' | 'settings' to highlight the
+   current page's link.
+   ============================================================ #}
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-close" id="sidebarClose">&times;</div>
+  <a href="{{ url_for('home') }}" class="logo" style="font-size:18px;">
+    <svg class="logo-mark" viewBox="0 0 30 30" fill="none" width="26" height="26">
+      <circle cx="15" cy="15" r="13" stroke="#cf9f4a" stroke-width="1.3"/>
+      <path d="M15 6 L18 14 L15 24 L12 14 Z" fill="#e0bf72"/>
+      <circle cx="15" cy="15" r="2" fill="#06091a"/>
+    </svg>
+    EduCompass <span style="color:#cf9f4a">AI</span>
+  </a>
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('dashboard') }}" class="sidebar-link {{ 'active' if active == 'dashboard' }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>
+      Dashboard
+    </a>
+    <a href="{{ url_for('profile') }}" class="sidebar-link {{ 'active' if active == 'profile' }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+      Profile
+    </a>
+    <a href="{{ url_for('dashboard') }}#roadmap" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+      Roadmap
+    </a>
+    <a href="{{ url_for('dashboard') }}#scholarships" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+      Scholarships
+    </a>
+    <a href="{{ url_for('dashboard') }}#universities" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>
+      Universities
+    </a>
+    <a href="{{ url_for('settings') }}" class="sidebar-link {{ 'active' if active == 'settings' }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+      Settings
+    </a>
+  </nav>
+
+  {# Single logout link, reused by dashboard, settings, and the profile
+     dropdown below — a real Flask route, not a JS-faked logout. #}
+  <a href="{{ url_for('logout') }}" class="sidebar-link sidebar-logout">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+    Logout
+  </a>
+
+  <div class="sidebar-foot">Gemma-powered · v1.0</div>
+</aside>

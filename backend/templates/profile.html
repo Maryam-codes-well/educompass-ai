@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ 'My Profile' if profile else 'Create Your Profile' }} — EduCompass AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="mini-topbar">
+  <div class="wrap">
+    <a href="{{ url_for('home') }}" class="logo" style="font-size:18px;">
+      <svg class="logo-mark" viewBox="0 0 30 30" fill="none" width="26" height="26">
+        <circle cx="15" cy="15" r="13" stroke="#cf9f4a" stroke-width="1.3"/>
+        <path d="M15 6 L18 14 L15 24 L12 14 Z" fill="#e0bf72"/>
+        <circle cx="15" cy="15" r="2" fill="#06091a"/>
+      </svg>
+      EduCompass <span style="color:#cf9f4a">AI</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a href="{{ url_for('dashboard') }}" class="exit-link">{{ 'Back to dashboard' if profile else 'Save & exit' }}</a>
+      <a href="{{ url_for('logout') }}" class="exit-link exit-link-logout">Logout</a>
+    </div>
+  </div>
+</div>
+
+{# ============================================================
+   VIEW MODE — shown only for a returning user who already has a
+   saved profile. This is what fixes the reported bug: instead of
+   always jumping to the onboarding form, a returning user lands
+   here, reading straight from the `profile` dict app.py now passes
+   in (never sessionStorage/localStorage/hardcoded data).
+   ============================================================ #}
+{% if profile %}
+<div class="wrap" id="profileViewMode">
+  <div class="profile-view-head reveal">
+    <div class="profile-view-avatar">{{ (user.full_name or "?")[0]|upper }}</div>
+    <div>
+      <h1>{{ user.full_name or "Student" }}</h1>
+      <p class="profile-view-email">{{ user.email or "" }}</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="editProfileBtn" style="margin-left:auto;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Edit Profile
+    </button>
+  </div>
+
+  <div class="profile-view-grid">
+    <div class="card profile-view-card">
+      <span class="profile-view-label">Education level</span>
+      <span class="profile-view-value">{{ profile.education_level or "Not set" }}</span>
+    </div>
+    <div class="card profile-view-card">
+      <span class="profile-view-label">CGPA / Percentage</span>
+      <span class="profile-view-value">{{ profile.cgpa or "Not set" }}</span>
+    </div>
+    <div class="card profile-view-card">
+      <span class="profile-view-label">Preferred study country</span>
+      <span class="profile-view-value">{{ profile.preferred_country or "Not set" }}</span>
+    </div>
+    <div class="card profile-view-card">
+      <span class="profile-view-label">Budget</span>
+      <span class="profile-view-value">{{ profile.budget or "Not set" }}</span>
+    </div>
+    <div class="card profile-view-card profile-view-card-wide">
+      <span class="profile-view-label">Career goal</span>
+      <span class="profile-view-value">{{ profile.career_goal or "Not set" }}</span>
+    </div>
+    <div class="card profile-view-card profile-view-card-wide">
+      <span class="profile-view-label">Skills</span>
+      {% if profile.skills %}
+        <div class="chip-group" style="margin-top:10px;">
+          {% for skill in profile.skills.split(',') %}
+            {% if skill.strip() %}<span class="chip selected" style="cursor:default;">{{ skill.strip() }}</span>{% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <span class="profile-view-value">Not set</span>
+      {% endif %}
+    </div>
+    <div class="card profile-view-card profile-view-card-wide">
+      <span class="profile-view-label">Interests</span>
+      {% if profile.interests %}
+        <div class="chip-group" style="margin-top:10px;">
+          {% for interest in profile.interests.split(',') %}
+            {% if interest.strip() %}<span class="chip selected" style="cursor:default;">{{ interest.strip() }}</span>{% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <span class="profile-view-value">Not set</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="progress-wrap" id="profileProgressWrap" {% if profile %}style="display:none;"{% endif %}>
+  <div class="wrap">
+    <div class="progress-steps">
+      <div class="p-node active"></div>
+      <div class="p-line"></div>
+      <div class="p-node"></div>
+      <div class="p-line"></div>
+      <div class="p-node"></div>
+      <div class="p-line"></div>
+      <div class="p-node"></div>
+    </div>
+    <div class="progress-labels">
+      <span class="current">Profile</span>
+      <span>Analysis</span>
+      <span>Dashboard</span>
+      <span>Success</span>
+    </div>
+  </div>
+</div>
+
+{# ============================================================
+   FORM MODE — the onboarding form for first-time users, OR the
+   edit form for returning users (hidden until "Edit Profile" is
+   clicked). Every field below is pre-filled from `profile` via
+   Jinja when it exists, so editing never starts from a blank slate.
+   ============================================================ #}
+<div class="wrap" id="profileFormWrap" {% if profile %}style="display:none;"{% endif %}>
+  <div class="profile-head" {% if profile %}style="display:none;"{% endif %} id="profileHeadOnboarding">
+    <p class="eyebrow">Step 1 of 4</p>
+    <h1>Let's get to know you.</h1>
+    <p>The more accurate this is, the sharper your recommendations. Nothing here is shared without your permission.</p>
+  </div>
+  <div class="profile-head" {% if not profile %}style="display:none;"{% endif %} id="profileHeadEdit">
+    <p class="eyebrow">Editing your profile</p>
+    <h1>Update your details.</h1>
+    <p>Change anything below, then save — your dashboard recommendations refresh from these values.</p>
+  </div>
+
+  <form id="profileForm" action="{{ url_for('profile') }}" method="POST" novalidate>
+
+    <!-- ============================================================
+         PERSONAL INFORMATION
+
+         NOTE ON "current_country": this input exists in the markup and
+         is submitted as `current_country`, but student_profile has no
+         column for it, so app.py's POST handler doesn't read or save
+         it — it can't be pre-filled here for the same reason. If you
+         want it persisted, that needs a small migration (see the
+         comment above the POST handler in app.py).
+
+         NOTE ON "Full name": kept in the UI, but not sent to the
+         server — the /profile POST route only saves career-related
+         fields. Editing it here doesn't rename the account.
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">1</span><h3>Personal information</h3></div>
+      <div class="field-grid">
+        <div class="field">
+          <input type="text" id="fullName" placeholder=" " data-required value="{{ user.full_name if user else '' }}">
+          <label for="fullName">Full name</label>
+          <div class="error-text">Please enter your name.</div>
+        </div>
+        <div class="field">
+          <input type="number" id="age" placeholder=" " min="10" max="30" data-required>
+          <label for="age">Age</label>
+          <div class="error-text">Please enter your age.</div>
+        </div>
+        <div class="field full country-field" data-country-field="current_country">
+          <input type="text" class="country-search-input" id="country" placeholder=" " data-required autocomplete="off" role="combobox" aria-expanded="false">
+          <input type="hidden" name="current_country" id="countryHidden">
+          <label for="country">Current country</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select a country.</div>
+          <div class="country-dropdown-panel"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         ACADEMIC INFORMATION — pre-filled from `profile` when editing
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">2</span><h3>Academic information</h3></div>
+      <div class="field-grid">
+        <div class="field">
+          <select id="eduLevel" name="education_level" data-required>
+            <option value=""></option>
+            {% for level in ["Matric", "Intermediate", "Bachelor's", "Master's"] %}
+              <option {% if profile and profile.education_level == level %}selected{% endif %}>{{ level }}</option>
+            {% endfor %}
+          </select>
+          <label for="eduLevel">Education level</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select your education level.</div>
+        </div>
+        <div class="field">
+          <input type="text" id="cgpa" name="cgpa" placeholder=" " data-required value="{{ profile.cgpa if profile else '' }}">
+          <label for="cgpa">CGPA / Percentage</label>
+          <div class="error-text">Please enter your CGPA or percentage.</div>
+        </div>
+        <div class="field">
+          <select id="budget" name="budget" data-required>
+            <option value=""></option>
+            {% for range in ["Under $5,000 / year", "$5,000 – $15,000 / year", "$15,000 – $30,000 / year", "$30,000+ / year"] %}
+              <option {% if profile and profile.budget == range %}selected{% endif %}>{{ range }}</option>
+            {% endfor %}
+          </select>
+          <label for="budget">Budget</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select a budget range.</div>
+        </div>
+        <div class="field country-field" data-country-field="preferred_country">
+          <input type="text" class="country-search-input" id="prefCountry" placeholder=" " data-required autocomplete="off" role="combobox" aria-expanded="false"
+                 value="{{ profile.preferred_country if profile else '' }}">
+          <input type="hidden" name="preferred_country" id="prefCountryHidden" value="{{ profile.preferred_country if profile else '' }}">
+          <label for="prefCountry">Preferred study country</label>
+          <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="error-text">Please select a preferred country.</div>
+          <div class="country-dropdown-panel"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         INTERESTS — built-in chips get class="selected" server-side
+         when they match a saved interest. Anything saved that isn't
+         one of the built-ins gets added as a removable custom chip
+         by script.js on page load (see initExistingProfileChips()).
+         ============================================================ -->
+    {% set saved_interests = (profile.interests.split(',') | map('trim') | list) if profile and profile.interests else [] %}
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">3</span><h3>Interests</h3></div>
+      <div class="chip-group" data-chip-group="interests" data-saved="{{ profile.interests if profile else '' }}">
+        {% for interest in ["Artificial Intelligence","Software Engineering","Cybersecurity","Machine Learning","Deep Learning","Robotics","Game Development","Web Development","Mobile Development","Cloud Computing","Blockchain","DevOps","Data Science","Networking","Embedded Systems","Computer Vision","Natural Language Processing","UI/UX","Graphic Design","Digital Marketing","Entrepreneurship","Research","Open Source","Competitive Programming"] %}
+          <button type="button" class="chip {% if interest in saved_interests %}selected{% endif %}">{{ interest }}</button>
+        {% endfor %}
+        <button type="button" class="chip chip-other" data-chip-other="interest">+ Other Interest</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SKILLS — same pattern as Interests
+         ============================================================ -->
+    {% set saved_skills = (profile.skills.split(',') | map('trim') | list) if profile and profile.skills else [] %}
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">4</span><h3>Skills</h3></div>
+      <div class="chip-group" data-chip-group="skills" data-saved="{{ profile.skills if profile else '' }}">
+        {% for skill in ["Python","Java","C++","HTML","CSS","JavaScript","React","Node.js","Flask","Django","SQL","MongoDB","Machine Learning","Artificial Intelligence","Git","GitHub","Docker","Linux","Cloud Computing","Cybersecurity","Data Science","Networking","UI/UX","Problem Solving","Communication","Teamwork"] %}
+          <button type="button" class="chip {% if skill in saved_skills %}selected{% endif %}">{{ skill }}</button>
+        {% endfor %}
+        <button type="button" class="chip chip-other" data-chip-other="skill">+ Other Skill</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         CAREER GOALS — pre-filled from `profile` when editing
+         ============================================================ -->
+    <div class="form-section">
+      <div class="form-section-title"><span class="num">5</span><h3>Career goals</h3></div>
+      <div class="field-grid">
+        <div class="field full">
+          <input type="text" id="careerGoal" name="career_goal" placeholder=" " data-required value="{{ profile.career_goal if profile else '' }}">
+          <label for="careerGoal">What do you want to become?</label>
+          <div class="error-text">Tell us your career goal.</div>
+        </div>
+        <div class="field full">
+          <textarea id="goalNotes" placeholder=" "></textarea>
+          <label for="goalNotes">Anything else we should know? (optional)</label>
+        </div>
+      </div>
+    </div>
+
+    <input type="hidden" name="interests" id="interestsInput">
+    <input type="hidden" name="skills" id="skillsInput">
+
+    <div class="modal-overlay" id="customEntryModal" aria-hidden="true">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="customEntryModalTitle">
+        <h3 class="modal-title" id="customEntryModalTitle">Enter your country</h3>
+        <div class="field" style="margin:20px 0;">
+          <input type="text" id="customEntryInput" placeholder=" ">
+          <label for="customEntryInput" id="customEntryModalLabel">Country name</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="customEntryCancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="customEntrySave">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <span class="hint" id="formHint">{{ 'Save your changes' if profile else 'Takes about 3 minutes' }}</span>
+      <div style="display:flex; gap:12px;">
+        {% if profile %}
+        <button type="button" class="btn btn-ghost" id="cancelEditBtn">Cancel</button>
+        {% endif %}
+        <button type="submit" class="btn btn-primary" id="profileSubmit">
+          {{ 'Save Changes' if profile else 'Continue to AI Analysis →' }}
+        </button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  // Tells script.js whether this page loaded in "returning user" mode,
+  // so it knows whether to start in view mode or form mode, and
+  // whether Cancel/Edit toggling should be available at all.
+  const PROFILE_ALREADY_EXISTS = {{ 'true' if profile else 'false' }};
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

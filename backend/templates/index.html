@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduCompass AI — Your Compass From Classroom to Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="13" stroke="#cf9f4a" stroke-width="1.3"/>
+        <path d="M15 6 L18 14 L15 24 L12 14 Z" fill="#e0bf72"/>
+        <circle cx="15" cy="15" r="2" fill="#06091a"/>
+      </svg>
+      EduCompass <span style="color:#cf9f4a">AI</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      {% if logged_in %}
+      <li><a id="started" href="{{ url_for('dashboard') }}" class="btn btn-primary" style="padding:11px 22px;font-size:13.5px;">Dashboard</a></li>
+      {% else %}
+      <li><a id="started" href="{{ url_for('signup') }}" class="btn btn-primary" style="padding:11px 22px;font-size:13.5px;">Get Started</a></li>
+      {% endif %}
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO — layered depth: aurora wash, compass rings + rose,
+     drifting stars, and a self-drawing constellation path.
+     ============================================================ -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <div class="compass-rings"><span></span><span></span><span></span></div>
+
+  <svg class="compass-rose" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="96" stroke="#e0bf72" stroke-width="0.6"/>
+    <circle cx="100" cy="100" r="72" stroke="#e0bf72" stroke-width="0.4"/>
+    <path d="M100 6 L108 92 L100 100 L92 92 Z" fill="#e0bf72"/>
+    <path d="M100 194 L108 108 L100 100 L92 108 Z" fill="#5c6389"/>
+    <path d="M6 100 L92 92 L100 100 L92 108 Z" fill="#5c6389"/>
+    <path d="M194 100 L108 92 L100 100 L108 108 Z" fill="#5c6389"/>
+  </svg>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <svg class="constellation-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e0bf72"/>
+        <stop offset="100%" stop-color="#cf9f4a" stop-opacity="0.2"/>
+      </linearGradient>
+    </defs>
+    <path class="const-path" d="M120,620 C 260,540 340,460 430,430 S 620,300 720,260 S 940,150 1080,120" />
+    <circle class="const-node" cx="120" cy="620" r="3" fill="#e0bf72"/>
+    <circle class="const-node" cx="430" cy="430" r="3" fill="#e0bf72" style="animation-delay:.4s"/>
+    <circle class="const-node" cx="720" cy="260" r="3" fill="#e0bf72" style="animation-delay:.8s"/>
+    <circle class="const-node" cx="1080" cy="120" r="3" fill="#5fae8f" style="animation-delay:1.2s"/>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow">AI Education Navigator</p>
+    <h1>Your compass from classroom to career.</h1>
+    <p class="sub">EduCompass AI reads your grades, interests and goals, then charts the exact route to universities, scholarships, skills and opportunities, that gets you there.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('dashboard') if logged_in else url_for('signup') }}" class="btn btn-primary">Get Started</a>
+      <a href="#how" class="btn btn-ghost">Watch demo</a>
+    </div>
+    
+  </div>
+
+  <div class="scroll-indicator"><span>Scroll</span><div class="line"></div></div>
+</header>
+
+<!-- ============================================================
+     FEATURES
+     ============================================================ -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What it does</p>
+      <h2>Six ways it keeps you moving forward</h2>
+      <p>Every recommendation below is generated from one profile, no re-entering your details, no dead ends.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">01</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+        </div>
+        <h3>Career recommendations</h3>
+        <p>Matched against your interests, aptitude and where demand is actually heading — not generic top-10 lists.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">02</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>University matching</h3>
+        <p>Ranked by real admission odds, budget fit and available scholarships — e.g. "85% admit chance at University A."</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">03</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <h3>Scholarship discovery</h3>
+        <p>Matched to your profile, explained in plain language, with a document checklist before every deadline.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">04</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5"/></svg>
+        </div>
+        <h3>AI mentor</h3>
+        <p>Ask "Data Science or Cybersecurity?" or "Can I get a scholarship with my grades?" and get a straight answer.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">05</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        </div>
+        <h3>Skill gap analysis</h3>
+        <p>What you have versus what the role needs, so you know exactly what to learn next — and in what order.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">06</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </div>
+        <h3>Opportunity alerts</h3>
+        <p>"A scholarship matching your profile opened today." You stop searching — it starts finding you.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS — 3-step animated workflow
+     ============================================================ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps from classroom to career</h2>
+      <p>EduCompass AI maps out your entire educational journey in three simple phases.</p>
+    </div>
+
+    <div class="how-grid-3">
+      <!-- Step 1 -->
+      <div class="how-step reveal">
+        <span class="step-num">Step 01</span>
+        <div class="step-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+        </div>
+        <h3>Create Your Profile</h3>
+        <p>Complete your education, skills, interests, CGPA, career goals, and budget in a centralized dashboard.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="how-step reveal">
+        <span class="step-num">Step 02</span>
+        <div class="step-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>AI Analyzes Your Profile</h3>
+        <p>Gemma AI intelligently analyzes your profile and matches it with suitable careers, universities, and scholarships.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="how-step reveal">
+        <span class="step-num">Step 03</span>
+        <div class="step-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+        <h3>Get Your Personalized Roadmap</h3>
+        <p>Receive AI-powered career recommendations, university matches, scholarship opportunities, and a step-by-step learning roadmap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE EDUCOMPASS AI?
+     ============================================================ -->
+<section class="section" id="why-choose">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why Choose Us</p>
+      <h2>Features built for student success</h2>
+      <p>Stop scattered web browsing. Get structured, direct guidance tailored for your academic future.</p>
+    </div>
+
+    <div class="why-grid">
+      <!-- Card 1 -->
+      <div class="why-card reveal">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <h3>Personalized AI Guidance</h3>
+        <p>Get data-driven educational and path recommendation lists tailored exactly to your unique grades, budget, and goals.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="why-card reveal">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        </div>
+        <h3>Smart University Matching</h3>
+        <p>Discover universities worldwide that match your academic standing, criteria constraints, and preferred locations.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="why-card reveal">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+        </div>
+        <h3>Scholarship Finder</h3>
+        <p>Automatically match against active scholarship funds and track application checklists ahead of deadlines.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="why-card reveal">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5"/></svg>
+        </div>
+        <h3>Career Roadmap</h3>
+        <p>A step-by-step sequential learning schedule bridging the gap between your current education level and your dream career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Students on the path</p>
+      <h2>What changed once they had a route</h2>
+      <p>Read about students who transitioned from scattered searches to clean academic plans.</p>
+    </div>
+    <div class="testimonial-grid">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card-premium reveal">
+        <div class="testimonials-stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="t-quote">"EduCompass AI helped me discover universities and scholarships I never knew existed. The match suggestions fit my budget perfectly."</p>
+        <div class="t-person">
+          <div class="t-avatar">RK</div>
+          <div class="t-person-info">
+            <span class="t-name">Rania Khan</span>
+            <span class="t-degree">Intermediate • Lahore</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card-premium reveal">
+        <div class="testimonials-stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="t-quote">"The skill gap lists and sequential roadmap are incredible. It turned 'learn programming' into three specific coding courses, in order."</p>
+        <div class="t-person">
+          <div class="t-avatar">HI</div>
+          <div class="t-person-info">
+            <span class="t-name">Hamza Iqbal</span>
+            <span class="t-degree">Bachelor's • Islamabad</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card-premium reveal">
+        <div class="testimonials-stars">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="t-quote">"The university matching section gave me a realistic percentage of admission odds. I didn't waste any application fees."</p>
+        <div class="t-person">
+          <div class="t-avatar">SM</div>
+          <div class="t-person-info">
+            <span class="t-name">Sana Malik</span>
+            <span class="t-degree">Matric • Karachi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ SECTION (Accordion)
+     ============================================================ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know about our AI-powered education guidance.</p>
+    </div>
+
+    <div class="faq-accordion reveal">
+      <!-- FAQ Item 1 -->
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>How does EduCompass AI work?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            EduCompass AI works by analyzing your profile details (academic levels, GPA, study destinations, budget, interests, and skills). Using fine-tuned AI models, it matches you with matching careers, universities, and scholarships.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Is my information secure?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Yes, your security is our priority. Your profile details, grades, and targets are fully encrypted and stored safely. We never share your data without your consent.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Is EduCompass AI free?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Yes! EduCompass AI provides its core dashboard navigation tools—profile creation, university alignment, career path finding, and timeline checklists—completely free.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>How are recommendations generated?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Recommendations are evaluated dynamically by a fine-tuned deployment of Gemma AI. The model maps your current metrics (grades, courses, budget) against our database of global university and career structures.
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 5 -->
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Can I edit my profile later?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Absolutely! You can update your profile inputs anytime you acquire new skills, adjust your budget, or change career paths. Your recommendations will instantly refresh.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="section" id="get-started">
+  <div class="wrap">
+    <div class="cta-section-premium reveal">
+      <h2>Ready to Discover Your Future?</h2>
+      <p>Let EduCompass AI guide your academic journey with personalized AI recommendations. Build your roadmap in minutes.</p>
+      <a href="{{ url_for('dashboard') if logged_in else url_for('signup') }}" class="btn btn-primary" style="padding:18px 40px;font-size:16px;">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-col" style="max-width:280px;">
+        <a href="#top" class="logo" style="margin-bottom:12px;">EduCompass <span style="color:#cf9f4a">AI</span></a>
+        <p style="color:var(--slate); font-size:13.5px;">An AI education navigator — from classroom to career, one profile at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="{{ url_for('dashboard') if logged_in else url_for('signup') }}">Get started</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Built for</h4>
+        <a href="#">Build with Gemma</a>
+        <a href="#">NUTECH Islamabad</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EduCompass AI</span>
+      <span>Built with Gemma</span>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

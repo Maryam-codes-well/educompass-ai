@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — EduCompass AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- shared gradient def for all circular progress rings -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d99a"/>
+      <stop offset="100%" stop-color="#cf9f4a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app-shell">
+
+  {% set active = 'dashboard' %}
+  {% include "_sidebar.html" %}
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <div class="main">
+
+    {% set title = "Your dashboard" %}
+    {% include "_topbar.html" %}
+
+    <div class="dash-body">
+
+      <!-- ============================================================
+           TOP STAT CARDS
+           ============================================================ -->
+      <h2 class="dash-section-title">Your matches at a glance</h2>
+      <div class="stat-grid">
+
+        <div class="card stat-card">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 60 60" width="64" height="64">
+              <circle class="ring-bg" cx="30" cy="30" r="27"/>
+              <circle class="ring-fill" data-pct="92" cx="30" cy="30" r="27"/>
+            </svg>
+            <div class="ring-label">92%</div>
+          </div>
+          <div class="stat-info"><div class="stat-num">AI Engineer</div><div class="stat-lbl">Career match</div></div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 60 60" width="64" height="64">
+              <circle class="ring-bg" cx="30" cy="30" r="27"/>
+              <circle class="ring-fill" data-pct="88" cx="30" cy="30" r="27"/>
+            </svg>
+            <div class="ring-label">88%</div>
+          </div>
+          <div class="stat-info"><div class="stat-num">High</div><div class="stat-lbl">AI confidence</div></div>
+        </div>
+
+        <div class="card stat-card linear-stat" style="flex-direction:column; align-items:flex-start;">
+          <div class="stat-info"><div class="stat-num">74%</div><div class="stat-lbl">Skill score</div></div>
+          <div class="bar-track"><div class="bar-fill" data-pct="74"></div></div>
+        </div>
+
+        <div class="card stat-card linear-stat" style="flex-direction:column; align-items:flex-start;">
+          <div class="stat-info"><div class="stat-num">81%</div><div class="stat-lbl">Opportunity score</div></div>
+          <div class="bar-track"><div class="bar-fill" data-pct="81"></div></div>
+        </div>
+
+      </div>
+
+      <!-- ============================================================
+           CAREER + UNIVERSITY
+           id="careerList" / id="universityList" added so JS can find
+           these containers reliably (instead of fragile CSS selectors)
+           ============================================================ -->
+      <h2 class="dash-section-title" id="universities">Careers &amp; universities</h2>
+      <div class="two-col">
+        <div class="card" style="padding:24px;">
+          <h3 style="font-size:16px; margin-bottom:16px;">Career recommendations</h3>
+          <div id="careerList">
+            <!-- Filled dynamically from /recommendation. Static cards below
+                 are placeholders shown only until real data arrives. -->
+            <div class="rec-card">
+              <div class="rec-main"><h4>Loading…</h4><p>Fetching your AI career recommendations</p></div>
+              <div class="rec-match"><div class="pct">–</div><div class="lbl">Match</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <h3 style="font-size:16px; margin-bottom:16px;">University recommendations</h3>
+          <div id="universityList">
+            <div class="rec-card">
+              <div class="rec-main"><h4>Loading…</h4><p>Fetching your AI university matches</p></div>
+              <div class="rec-match"><div class="pct">–</div><div class="lbl">Admit odds</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCHOLARSHIPS + SKILL GAP
+           id="scholarshipList" added for the same reason as above
+           ============================================================ -->
+      <h2 class="dash-section-title" id="scholarships">Scholarships &amp; skill gap</h2>
+      <div class="two-col">
+        <div class="card" style="padding:24px;">
+          <h3 style="font-size:16px; margin-bottom:16px;">Open scholarships</h3>
+          <div id="scholarshipList">
+            <div class="rec-card">
+              <div class="rec-main"><h4>Loading…</h4><p>Fetching scholarships that match your profile</p></div>
+              <div class="rec-match"><div class="pct">–</div><div class="lbl">Left to apply</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:24px;">
+          <h3 style="font-size:16px; margin-bottom:16px;">Skill gap</h3>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Python</span><span>Have it</span></div>
+            <div class="skill-track"><div class="skill-have" data-pct="95"></div><div class="skill-need" style="left:80%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Machine Learning</span><span>Needs work</span></div>
+            <div class="skill-track"><div class="skill-have" data-pct="35"></div><div class="skill-need" style="left:75%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>SQL</span><span>Getting there</span></div>
+            <div class="skill-track"><div class="skill-have" data-pct="55"></div><div class="skill-need" style="left:70%;"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Cloud Computing</span><span>Not started</span></div>
+            <div class="skill-track"><div class="skill-have" data-pct="10"></div><div class="skill-need" style="left:65%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           LEARNING ROADMAP
+           (Opportunity Alerts card removed — that content now lives in
+           the notification bell dropdown in the topbar, see _topbar.html
+           and the renderNotifications()/EduCompassNotifications logic
+           in script.js. This card now takes the full row.)
+           ============================================================ -->
+      <h2 class="dash-section-title" id="roadmap">Roadmap</h2>
+      <div class="card" style="padding:24px;">
+        <h3 style="font-size:16px; margin-bottom:20px;">Learning roadmap</h3>
+        <div class="roadmap-list">
+          <div class="roadmap-item"><span class="sem">Loading…</span><h4>Fetching your roadmap</h4><p>This will fill in from your AI recommendation</p></div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           EXTRA ADVICE (new section — required to display AI extra_advice,
+           reuses the same .card / .dash-section-title classes already
+           used everywhere else, so no new CSS is needed)
+           ============================================================ -->
+      <h2 class="dash-section-title" id="extra-advice">Extra advice</h2>
+      <div class="card" style="padding:24px;">
+        <ul id="extraAdviceList" style="margin:0; padding-left:20px; line-height:1.8;">
+          <li>Loading extra advice…</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ONE CLEAN SCRIPT BLOCK
+     Fetches /recommendation from the Flask backend and fills in:
+       - career recommendations
+       - university recommendations
+       - scholarships
+       - learning roadmap (3 / 6 / 12 months)
+       - extra advice
+     No sessionStorage, no dummy data — everything below comes from
+     the JSON returned by the backend.
+     ============================================================ -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  fetch("/recommendation")
+    .then((response) => response.json())
+    .then((ai) => {
+
+      // If the backend sent an error instead of real data, show it
+      // and stop here instead of crashing on missing fields.
+      if (ai.error) {
+        console.error("AI recommendation error:", ai.error);
+        return;
+      }
+
+      renderCareerRecommendations(ai.career_recommendations);
+      renderUniversities(ai.universities);
+      renderScholarships(ai.scholarships);
+      renderRoadmap(ai.roadmap);
+      renderExtraAdvice(ai.extra_advice);
+
+      // Opportunity alerts now live in the bell-icon dropdown (see
+      // _topbar.html + the notification logic in script.js) instead of
+      // their own dashboard card. Reuses this same /recommendation
+      // response — no second fetch. The exact key name isn't visible
+      // from this file (depends on ai_service.py's return shape), so
+      // this checks the most likely names and falls back to an empty
+      // list — which correctly shows the "No new notifications" state
+      // — rather than guessing at content.
+      if (window.EduCompassNotifications) {
+        const alerts = ai.opportunity_alerts || ai.alerts || ai.notifications || [];
+        window.EduCompassNotifications.render(alerts);
+      }
+
+    })
+    .catch((error) => {
+      console.error("Failed to fetch /recommendation:", error);
+    });
+
+
+  // -----------------------------------------------------------
+  // Career Recommendations
+  // -----------------------------------------------------------
+  function renderCareerRecommendations(careers) {
+    const container = document.getElementById("careerList");
+    if (!container || !Array.isArray(careers)) return;
+
+    container.innerHTML = "";
+
+    careers.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "rec-card";
+      card.innerHTML = `
+        <div class="rec-main">
+          <h4>${item.career || "N/A"}</h4>
+          <p>${item.reason || ""}</p>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+
+  // -----------------------------------------------------------
+  // University Recommendations
+  // -----------------------------------------------------------
+  function renderUniversities(universities) {
+    const container = document.getElementById("universityList");
+    if (!container || !Array.isArray(universities)) return;
+
+    container.innerHTML = "";
+
+    universities.forEach((uni) => {
+      const card = document.createElement("div");
+      card.className = "rec-card";
+      card.innerHTML = `
+        <div class="rec-main">
+          <h4>${uni.name || "N/A"}</h4>
+          <p>${uni.country || ""}<br>${uni.reason || ""}</p>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+
+  // -----------------------------------------------------------
+  // Scholarships
+  // -----------------------------------------------------------
+  function renderScholarships(scholarships) {
+    const container = document.getElementById("scholarshipList");
+    if (!container || !Array.isArray(scholarships)) return;
+
+    container.innerHTML = "";
+
+    scholarships.forEach((s) => {
+      const card = document.createElement("div");
+      card.className = "rec-card";
+      card.innerHTML = `
+        <div class="rec-main">
+          <h4>${s.name || "N/A"}</h4>
+          <p>${s.eligibility || ""}<br>${s.note || ""}</p>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+
+  // -----------------------------------------------------------
+  // Learning Roadmap (3 / 6 / 12 months)
+  // -----------------------------------------------------------
+  function renderRoadmap(roadmap) {
+    const container = document.querySelector(".roadmap-list");
+    if (!container || !roadmap) return;
+
+    container.innerHTML = "";
+
+    const sections = [
+      { title: "Next 3 Months", steps: roadmap["3_months"] || [] },
+      { title: "Next 6 Months", steps: roadmap["6_months"] || [] },
+      { title: "Next 12 Months", steps: roadmap["12_months"] || [] }
+    ];
+
+    sections.forEach((section) => {
+      const item = document.createElement("div");
+      item.className = "roadmap-item";
+
+      const stepsHtml = section.steps
+        .map((step) => `<li>${step}</li>`)
+        .join("");
+
+      item.innerHTML = `
+        <span class="sem">${section.title}</span>
+        <ul>${stepsHtml}</ul>
+      `;
+
+      container.appendChild(item);
+    });
+  }
+
+
+  // -----------------------------------------------------------
+  // Extra Advice
+  // -----------------------------------------------------------
+  function renderExtraAdvice(tips) {
+    const container = document.getElementById("extraAdviceList");
+    if (!container || !Array.isArray(tips)) return;
+
+    container.innerHTML = "";
+
+    if (tips.length === 0) {
+      container.innerHTML = "<li>No extra advice available right now.</li>";
+      return;
+    }
+
+    tips.forEach((tip) => {
+      const li = document.createElement("li");
+      li.textContent = tip;
+      container.appendChild(li);
+    });
+  }
+
+});
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

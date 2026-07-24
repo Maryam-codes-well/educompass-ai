@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduCompass AI — Your Compass From Classroom to Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="13" stroke="#cf9f4a" stroke-width="1.3"/>
+        <path d="M15 6 L18 14 L15 24 L12 14 Z" fill="#e0bf72"/>
+        <circle cx="15" cy="15" r="2" fill="#06091a"/>
+      </svg>
+      EduCompass <span style="color:#cf9f4a">AI</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a id ="started" href="profile.html" class="btn btn-primary" style="padding:11px 22px;font-size:13.5px;">Get Started</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO — layered depth: aurora wash, compass rings + rose,
+     drifting stars, and a self-drawing constellation path.
+     ============================================================ -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <div class="compass-rings"><span></span><span></span><span></span></div>
+
+  <svg class="compass-rose" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="96" stroke="#e0bf72" stroke-width="0.6"/>
+    <circle cx="100" cy="100" r="72" stroke="#e0bf72" stroke-width="0.4"/>
+    <path d="M100 6 L108 92 L100 100 L92 92 Z" fill="#e0bf72"/>
+    <path d="M100 194 L108 108 L100 100 L92 108 Z" fill="#5c6389"/>
+    <path d="M6 100 L92 92 L100 100 L92 108 Z" fill="#5c6389"/>
+    <path d="M194 100 L108 92 L100 100 L108 108 Z" fill="#5c6389"/>
+  </svg>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+
+  <svg class="constellation-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e0bf72"/>
+        <stop offset="100%" stop-color="#cf9f4a" stop-opacity="0.2"/>
+      </linearGradient>
+    </defs>
+    <path class="const-path" d="M120,620 C 260,540 340,460 430,430 S 620,300 720,260 S 940,150 1080,120" />
+    <circle class="const-node" cx="120" cy="620" r="3" fill="#e0bf72"/>
+    <circle class="const-node" cx="430" cy="430" r="3" fill="#e0bf72" style="animation-delay:.4s"/>
+    <circle class="const-node" cx="720" cy="260" r="3" fill="#e0bf72" style="animation-delay:.8s"/>
+    <circle class="const-node" cx="1080" cy="120" r="3" fill="#5fae8f" style="animation-delay:1.2s"/>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow">AI Education Navigator</p>
+    <h1>Your compass from classroom to career.</h1>
+    <p class="sub">EduCompass AI reads your grades, interests and goals, then charts the exact route to universities, scholarships, skills and opportunities, that gets you there.</p>
+    <div class="hero-actions">
+      <a href="profile.html" class="btn btn-primary">Get Started</a>
+      <a href="#how" class="btn btn-ghost">Watch demo</a>
+    </div>
+    
+  </div>
+
+  <div class="scroll-indicator"><span>Scroll</span><div class="line"></div></div>
+</header>
+
+<!-- ============================================================
+     FEATURES
+     ============================================================ -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What it does</p>
+      <h2>Six ways it keeps you moving forward</h2>
+      <p>Every recommendation below is generated from one profile, no re-entering your details, no dead ends.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">01</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+        </div>
+        <h3>Career recommendations</h3>
+        <p>Matched against your interests, aptitude and where demand is actually heading — not generic top-10 lists.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">02</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>University matching</h3>
+        <p>Ranked by real admission odds, budget fit and available scholarships — e.g. "85% admit chance at University A."</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">03</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </div>
+        <h3>Scholarship discovery</h3>
+        <p>Matched to your profile, explained in plain language, with a document checklist before every deadline.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">04</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5"/></svg>
+        </div>
+        <h3>AI mentor</h3>
+        <p>Ask "Data Science or Cybersecurity?" or "Can I get a scholarship with my grades?" and get a straight answer.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">05</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        </div>
+        <h3>Skill gap analysis</h3>
+        <p>What you have versus what the role needs, so you know exactly what to learn next — and in what order.</p>
+      </div>
+
+      <div class="card feature-card reveal">
+        <span class="feature-tag">06</span>
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </div>
+        <h3>Opportunity alerts</h3>
+        <p>"A scholarship matching your profile opened today." You stop searching — it starts finding you.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS — real sequence, numbered markers earned
+     ============================================================ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The route</p>
+      <h2>Four steps, one continuous path</h2>
+      <p>Each step feeds the next — your profile becomes analysis, your analysis becomes a plan.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-track"><div class="timeline-track-fill" id="tlFill"></div></div>
+      <div class="timeline-grid">
+        <div class="tl-step reveal"><div class="tl-node"></div><span class="tl-index">Step 01</span><h3>Create profile</h3><p>Education level, grades, interests, budget and goals — entered once.</p></div>
+        <div class="tl-step reveal"><div class="tl-node"></div><span class="tl-index">Step 02</span><h3>AI analysis</h3><p>Your profile is scored against careers, universities and scholarships.</p></div>
+        <div class="tl-step reveal"><div class="tl-node"></div><span class="tl-index">Step 03</span><h3>Personalized dashboard</h3><p>A single view of your matches, roadmap and open opportunities.</p></div>
+        <div class="tl-step reveal"><div class="tl-node"></div><span class="tl-index">Step 04</span><h3>Success</h3><p>Ongoing alerts keep the plan current as you grow.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Students on the path</p>
+      <h2>What changed once they had a route</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="card t-card reveal">
+        <p class="t-quote">"I found a scholarship I qualified for three days before I would've missed the deadline."</p>
+        <div class="t-person"><div class="t-avatar">R</div><div><div class="t-name">Rania K.</div><div class="t-role">Intermediate, Lahore</div></div></div>
+      </div>
+      <div class="card t-card reveal">
+        <p class="t-quote">"The skill gap list turned 'learn everything' into three things, in order."</p>
+        <div class="t-person"><div class="t-avatar">H</div><div><div class="t-name">Hamza I.</div><div class="t-role">Bachelor's, Islamabad</div></div></div>
+      </div>
+      <div class="card t-card reveal">
+        <p class="t-quote">"University matching told me my real odds — not just a ranked list I'd already seen."</p>
+        <div class="t-person"><div class="t-avatar">S</div><div><div class="t-name">Sana M.</div><div class="t-role">Matric, Karachi</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section class="section" id="get-started">
+  <div class="wrap">
+    <div class="cta-section reveal">
+      <h2>Ready to chart your future?</h2>
+      <p>Build your profile in a few minutes. The route comes back in seconds.</p>
+      <a href="profile.html" class="btn btn-primary" style="padding:18px 40px;font-size:16px;">Start your profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-col" style="max-width:280px;">
+        <a href="#top" class="logo" style="margin-bottom:12px;">EduCompass <span style="color:#cf9f4a">AI</span></a>
+        <p style="color:var(--slate); font-size:13.5px;">An AI education navigator — from classroom to career, one profile at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="profile.html">Get started</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Built for</h4>
+        <a href="#">Build with Gemma</a>
+        <a href="#">NUTECH Islamabad</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EduCompass AI</span>
+      <span>Built with Gemma</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

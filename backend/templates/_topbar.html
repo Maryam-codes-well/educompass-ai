@@ -1,0 +1,73 @@
+{# ============================================================
+   SHARED TOPBAR PARTIAL
+   Included by dashboard.html and settings.html. `title` is the
+   page heading shown top-left; `user` is the safe_user dict
+   passed in from Flask (user_id, full_name, email) — no dummy
+   data, falls back to "Student" only if somehow missing.
+   ============================================================ #}
+<div class="topbar">
+  <div style="display:flex; align-items:center; gap:14px;">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="topbar-title">{{ title|default('Your dashboard') }}</div>
+  </div>
+  <div class="topbar-right">
+    {# ---- Notification bell + animated dropdown ----
+       Populated dynamically by renderNotifications() in script.js,
+       fed from the same /recommendation fetch dashboard.html already
+       makes (see the inline script at the bottom of dashboard.html).
+       On pages that don't fetch /recommendation (e.g. settings.html)
+       this correctly shows the empty state — no dummy data.
+
+       THE FIX: #notifDropdown gets an explicit inline
+       style="display:none" here. Previously this was hidden ONLY via
+       CSS (.notif-dropdown{opacity:0; visibility:hidden}, flipped by
+       .notif-menu.open .notif-dropdown). That's correct in isolation,
+       but it means the closed state depends on nothing else in this
+       large stylesheet ever out-specifying those two rules — which is
+       exactly the kind of thing that quietly breaks in a big CSS file
+       and makes "No new notifications" render permanently next to the
+       bell. script.js now toggles this inline display directly, so
+       the closed state can't be knocked out by unrelated CSS again. #}
+    <div class="notif-menu" id="notifMenu">
+      <button class="icon-btn notif-trigger" id="notifTrigger" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="dot" id="notifDot" hidden></span>
+      </button>
+
+      <div class="notif-dropdown" id="notifDropdown" role="menu" style="display:none;">
+        <div class="notif-dropdown-head">Notifications</div>
+        <div class="notif-list" id="notifList">
+          <div class="notif-empty">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+            <p>No new notifications</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# ---- Avatar + animated dropdown (My Profile / Settings / Logout) —
+       untouched, not part of the reported bug ---- #}
+    <div class="user-menu" id="userMenu">
+      <button class="user-chip user-chip-trigger" id="userMenuTrigger" aria-haspopup="true" aria-expanded="false">
+        <div class="user-avatar">{{ (user.full_name[0] if user and user.full_name else 'S')|upper }}</div>
+        <div>
+          <div class="user-name">{{ user.full_name if user and user.full_name else 'Student' }}</div>
+          <div class="user-role">{{ user.email if user and user.email else '' }}</div>
+        </div>
+      </button>
+
+      <div class="user-dropdown" id="userDropdown" role="menu">
+        <a href="{{ url_for('profile') }}" class="user-dropdown-item" role="menuitem">
+          <span class="ud-icon">👤</span> My Profile
+        </a>
+        <a href="{{ url_for('settings') }}" class="user-dropdown-item" role="menuitem">
+          <span class="ud-icon">⚙</span> Settings
+        </a>
+        <div class="user-dropdown-divider"></div>
+        <a href="{{ url_for('logout') }}" class="user-dropdown-item user-dropdown-logout" role="menuitem">
+          <span class="ud-icon">🚪</span> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

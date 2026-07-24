@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyzing Your Future — EduCompass AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="analysis-page">
+  <canvas id="neuralCanvas"></canvas>
+
+  <a href="index.html" class="logo analysis-logo" style="font-size:16px;">
+    <svg class="logo-mark" viewBox="0 0 30 30" fill="none" width="22" height="22">
+      <circle cx="15" cy="15" r="13" stroke="#cf9f4a" stroke-width="1.3"/>
+      <path d="M15 6 L18 14 L15 24 L12 14 Z" fill="#e0bf72"/>
+      <circle cx="15" cy="15" r="2" fill="#06091a"/>
+    </svg>
+    EduCompass <span style="color:#cf9f4a">AI</span>
+  </a>
+
+  <div class="analysis-content">
+    <div class="orb-wrap">
+      <div class="orb-ring"></div>
+      <div class="orb-ring r2"></div>
+      <div class="orb-ring r3"></div>
+      <div class="orb-core"></div>
+    </div>
+
+    <p class="eyebrow" style="justify-content:center;">Gemma AI is analyzing your future</p>
+    <h1 style="margin-top:14px;">Charting your personal route</h1>
+    <p class="analysis-status" id="analysisStatus">Finding careers…</p>
+
+    <div class="progress-bar-loading"><div class="fill" id="loadingFill"></div></div>
+    <div class="progress-pct" id="loadingPct">0%</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

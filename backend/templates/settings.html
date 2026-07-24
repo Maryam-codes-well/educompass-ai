@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — EduCompass AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+  /* Toast styles for theme switch and interactive cues */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy-800);
+    border: 1px solid var(--gold-500);
+    color: var(--gold-300);
+    padding: 12px 20px;
+    border-radius: var(--r-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: var(--shadow-card), var(--shadow-gold-glow);
+    z-index: 1000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- shared gradient def for circular progress rings elsewhere in the shell -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d99a"/>
+      <stop offset="100%" stop-color="#cf9f4a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app-shell">
+
+  {% include "_sidebar.html" with context %}
+
+  <div class="main">
+    {% set title = "Settings" %}
+    {% include "_topbar.html" with context %}
+
+    <div class="dash-body">
+
+      <h2 class="dash-section-title">Account &amp; preferences</h2>
+
+      <div class="settings-grid">
+
+        <!-- ============================================================
+             PROFILE SETTINGS
+             ============================================================ -->
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+            </div>
+            <div>
+              <h3>Profile settings</h3>
+              <p>Update the education, budget, and goal details behind your recommendations.</p>
+            </div>
+          </div>
+          <div class="settings-card-body">
+            <div class="settings-row">
+              <span>Full name</span>
+              <span class="settings-value">{{ user.full_name if user else '—' }}</span>
+            </div>
+            <div class="settings-row">
+              <span>Email</span>
+              <span class="settings-value">{{ user.email if user else '—' }}</span>
+            </div>
+          </div>
+          <a href="{{ url_for('profile') }}" class="btn btn-ghost settings-action">Edit profile</a>
+        </div>
+
+        <!-- ============================================================
+             CHANGE PASSWORD
+             ============================================================ -->
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </div>
+            <div>
+              <h3>Change password</h3>
+              <p>Update your account password regularly to keep your profile secure.</p>
+            </div>
+          </div>
+          <div class="settings-card-body">
+            <div class="field" style="margin-top: 4px;">
+              <input type="password" placeholder=" " id="current_password" required>
+              <label for="current_password">Current password</label>
+            </div>
+            <div class="field">
+              <input type="password" placeholder=" " id="new_password" required>
+              <label for="new_password">New password</label>
+            </div>
+          </div>
+          <button class="btn btn-primary settings-action">Update Password</button>
+        </div>
+
+        <!-- ============================================================
+             NOTIFICATION PREFERENCES
+             ============================================================ -->
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </div>
+            <div>
+              <h3>Notification preferences</h3>
+              <p>Get opportunity alerts &amp; deadline reminders directly in your inbox.</p>
+            </div>
+          </div>
+          <div class="settings-card-body">
+            <div class="settings-toggle-row">
+              <span>New scholarship matches</span>
+              <label class="toggle-switch">
+                <input type="checkbox" class="settings-toggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="settings-toggle-row">
+              <span>Application deadlines</span>
+              <label class="toggle-switch">
+                <input type="checkbox" class="settings-toggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="settings-toggle-row">
+              <span>Weekly digest email</span>
+              <label class="toggle-switch">
+                <input type="checkbox" class="settings-toggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             THEME
+             ============================================================ -->
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 9 9 0 0 1 0-18Z"/></svg>
+            </div>
+            <div>
+              <h3>Theme / Appearance</h3>
+              <p>Choose your visual style. Currently tuned for Midnight Gold.</p>
+            </div>
+          </div>
+          <div class="settings-card-body">
+            <div class="theme-options">
+              <button type="button" class="theme-swatch selected" data-theme="dark">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#e0bf72,#06091a);"></span>
+                Dark Mode
+              </button>
+              <button type="button" class="theme-swatch" data-theme="light">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#f0d99a,#ffffff);"></span>
+                Light Mode
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             PRIVACY
+             ============================================================ -->
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <div class="settings-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 4v5c0 5-3.4 7.7-7 9-3.6-1.3-7-4-7-9V7Z"/></svg>
+            </div>
+            <div>
+              <h3>Privacy settings</h3>
+              <p>Control how your profile data is handled and shared.</p>
+            </div>
+          </div>
+          <div class="settings-card-body">
+            <div class="settings-toggle-row">
+              <span>Share profile with university partners</span>
+              <label class="toggle-switch">
+                <input type="checkbox" class="settings-toggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="settings-toggle-row">
+              <span>Allow anonymized data for model improvement</span>
+              <label class="toggle-switch">
+                <input type="checkbox" class="settings-toggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             SESSION
+             ============================================================ -->
+        <div class="settings-card settings-card-danger">
+          <div class="settings-card-head">
+            <div class="settings-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            </div>
+            <div>
+              <h3>Session Management</h3>
+              <p>Logout of your current active session on this device.</p>
+            </div>
+          </div>
+          <div class="settings-card-body">
+            <!-- empty body for equal heights and positioning -->
+          </div>
+          <a href="{{ url_for('logout') }}" class="btn btn-danger settings-action">Logout</a>
+        </div>
+
+      </div>
+
+      <a href="{{ url_for('dashboard') }}" class="btn btn-ghost" style="margin-top:32px; display:inline-flex;">← Back to Dashboard</a>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="settingsToast" class="toast">Toast Message</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+  // Dynamic UI enhancements
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Toast Utility
+    const toast = document.getElementById('settingsToast');
+    const showToast = (message) => {
+      toast.innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    };
+
+    // 2. Toggle row clickable behavior (makes clicking anywhere on row toggle the switch)
+    const toggleRows = document.querySelectorAll('.settings-toggle-row');
+    toggleRows.forEach(row => {
+      row.addEventListener('click', (e) => {
+        // Prevent recursive clicks if clicking on the actual input or slider
+        if (e.target.tagName === 'INPUT' || e.target.classList.contains('toggle-slider')) {
+          return;
+        }
+        const checkbox = row.querySelector('.settings-toggle');
+        if (checkbox) {
+          checkbox.checked = !checkbox.checked;
+          // Trigger change event programmatically if anything listens to it
+          checkbox.dispatchEvent(new Event('change'));
+          showToast(`${row.querySelector('span').innerText}: ${checkbox.checked ? 'Enabled' : 'Disabled'}`);
+        }
+      });
+    });
+
+    // 3. Checkbox click direct tracking
+    const checkboxes = document.querySelectorAll('.settings-toggle');
+    checkboxes.forEach(box => {
+      box.addEventListener('change', (e) => {
+        const rowText = box.closest('.settings-toggle-row').querySelector('span').innerText;
+        showToast(`${rowText}: ${box.checked ? 'Enabled' : 'Disabled'}`);
+      });
+    });
+
+    // 4. Interactive Theme Swatch Selection
+    const swatches = document.querySelectorAll('.theme-swatch');
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        if (swatch.classList.contains('selected')) return;
+        
+        swatches.forEach(s => s.classList.remove('selected'));
+        swatch.classList.add('selected');
+        
+        const theme = swatch.dataset.theme;
+        if (theme === 'light') {
+          showToast("Midnight Gold is currently our active premium style. Light Mode coming soon!");
+        } else {
+          showToast("Dark Mode (Midnight Gold) selected.");
+        }
+      });
+    });
+
+    // 5. Update Password action simulation
+    const updatePassBtn = document.querySelector('.btn-primary.settings-action');
+    if (updatePassBtn) {
+      updatePassBtn.addEventListener('click', () => {
+        const currentPass = document.getElementById('current_password').value;
+        const newPass = document.getElementById('new_password').value;
+        if (!currentPass || !newPass) {
+          showToast("Please fill in both current and new password fields.");
+          return;
+        }
+        showToast("Password updated successfully (simulation).");
+        document.getElementById('current_password').value = '';
+        document.getElementById('new_password').value = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
